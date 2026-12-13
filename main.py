@@ -6,6 +6,7 @@ import requests
 
 app = Flask(__name__)
 TOKEN = "DBFFDA0IBZQOSNPBEQZALTPQGVBTHVFPEPNDIFWJKNXZMGAOEGVPSNHNMUJIQOCK"
+RENDER_URL = "https://rubika-bot-o9z6.onrender.com"
 
 def load_links():
     try:
@@ -37,6 +38,16 @@ def webhook():
 @app.route('/', methods=['GET'])
 def health():
     return "Bot is alive!", 200
+
+@app.route('/set_webhook', methods=['GET'])
+def set_webhook():
+    url = f"https://botapi.rubika.ir/v3/{TOKEN}/setWebhook"
+    payload = {"endpoint": RENDER_URL}
+    try:
+        res = requests.post(url, json=payload)
+        return f"Webhook Setup Response: {res.text}", 200
+    except Exception as e:
+        return f"Error setting webhook: {e}", 500
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 8080)))
